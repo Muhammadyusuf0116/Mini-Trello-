@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Trello — Kirish</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<div class="shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+
+<div class="auth-container">
+
+    <div class="logo">
+        <div class="logo-icon">📋</div>
+        <h1>Mini Trello</h1>
+        <p>Task boshqaruv tizimi</p>
+    </div>
+
+    <div class="auth-card">
+        <h2 class="card-title">Xush kelibsiz!</h2>
+        <p class="card-subtitle">Davom etish uchun hisobingizga kiring</p>
+
+        <form id="loginFormEl">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="email@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Parol</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="btn-primary"
+                id="loginBtn"
+                data-text="Kirish"
+            >
+                Kirish
+            </button>
+
+            <div class="message" id="loginError"></div>
+        </form>
+
+        <div class="auth-link">
+            Hisobingiz yo'qmi?
+            <a href="register.html">Ro'yxatdan o'ting →</a>
+        </div>
+    </div>
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>

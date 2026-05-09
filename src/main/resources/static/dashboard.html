@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Trello — Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="icon" href="data:,">
+
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-left">
+        <div class="nav-logo">📋 Mini Trello</div>
+    </div>
+    <div class="nav-right">
+        <div class="nav-user">
+            <div class="user-avatar" id="userAvatar">A</div>
+            <span class="user-name" id="userName">Yuklanmoqda...</span>
+        </div>
+        <button class="btn-logout" id="logoutBtn">Chiqish</button>
+    </div>
+</nav>
+
+<!-- Main -->
+<main class="main">
+
+    <!-- Header -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Mening Tasklarim</h1>
+            <p class="page-subtitle" id="taskCount">Yuklanmoqda...</p>
+        </div>
+        <button class="btn-create" id="createTaskBtn">+ Yangi Task</button>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+        <button class="filter-btn active" data-status="ALL">Hammasi</button>
+        <button class="filter-btn" data-status="TODO">Bajarilmagan</button>
+        <button class="filter-btn" data-status="IN_PROGRESS">Jarayonda</button>
+        <button class="filter-btn" data-status="IN_REVIEW">Ko'rib chiqilmoqda</button>
+        <button class="filter-btn" data-status="DONE">Bajarilgan</button>
+        <button class="filter-btn" data-status="CANCELLED">Bekor qilingan</button>
+    </div>
+
+    <!-- Kanban Board — 5 ustun -->
+    <div class="board">
+
+        <!-- TODO -->
+        <div class="column" id="col-TODO">
+            <div class="column-header">
+                <span class="column-dot todo"></span>
+                <span class="column-title">Bajarilmagan</span>
+                <span class="column-count" id="count-TODO">0</span>
+            </div>
+            <div class="column-body" id="tasks-TODO"></div>
+        </div>
+
+        <!-- IN_PROGRESS -->
+        <div class="column" id="col-IN_PROGRESS">
+            <div class="column-header">
+                <span class="column-dot in-progress"></span>
+                <span class="column-title">Jarayonda</span>
+                <span class="column-count" id="count-IN_PROGRESS">0</span>
+            </div>
+            <div class="column-body" id="tasks-IN_PROGRESS"></div>
+        </div>
+
+        <!-- IN_REVIEW -->
+        <div class="column" id="col-IN_REVIEW">
+            <div class="column-header">
+                <span class="column-dot in-review"></span>
+                <span class="column-title">Ko'rib chiqilmoqda</span>
+                <span class="column-count" id="count-IN_REVIEW">0</span>
+            </div>
+            <div class="column-body" id="tasks-IN_REVIEW"></div>
+        </div>
+
+        <!-- DONE -->
+        <div class="column" id="col-DONE">
+            <div class="column-header">
+                <span class="column-dot done"></span>
+                <span class="column-title">Bajarilgan</span>
+                <span class="column-count" id="count-DONE">0</span>
+            </div>
+            <div class="column-body" id="tasks-DONE"></div>
+        </div>
+
+        <!-- CANCELLED -->
+        <div class="column" id="col-CANCELLED">
+            <div class="column-header">
+                <span class="column-dot cancelled"></span>
+                <span class="column-title">Bekor qilingan</span>
+                <span class="column-count" id="count-CANCELLED">0</span>
+            </div>
+            <div class="column-body" id="tasks-CANCELLED"></div>
+        </div>
+
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="emptyState" style="display:none">
+        <div class="empty-icon">📭</div>
+        <h3>Hech qanday task yo'q</h3>
+        <p>Yangi task yarating va ishni boshlang!</p>
+        <button class="btn-create" onclick="openCreateModal()">+ Yangi Task</button>
+    </div>
+
+</main>
+
+<!-- Create/Edit Modal -->
+<div class="modal-overlay" id="taskModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Yangi Task</h3>
+            <button class="modal-close" id="modalClose">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Sarlavha *</label>
+                <input type="text" id="taskTitle" placeholder="Task sarlavhasi..." maxlength="100">
+            </div>
+            <div class="form-group">
+                <label>Tavsif</label>
+                <textarea id="taskDesc" placeholder="Task haqida qisqacha..." rows="3"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Status *</label>
+                    <select id="taskStatus">
+                        <option value="TODO">Bajarilmagan</option>
+                        <option value="IN_PROGRESS">Jarayonda</option>
+                        <option value="IN_REVIEW">Ko'rib chiqilmoqda</option>
+                        <option value="DONE">Bajarilgan</option>
+                        <option value="CANCELLED">Bekor qilingan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Muhimlik *</label>
+                    <select id="taskPriority">
+                        <option value="LOW">Past</option>
+                        <option value="MEDIUM" selected>O'rta</option>
+                        <option value="HIGH">Yuqori</option>
+                        <option value="CRITICAL">Kritik</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Muddat <span class="optional">(ixtiyoriy)</span></label>
+                <input type="datetime-local" id="taskDueDate">
+            </div>
+            <div class="message" id="modalError"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" id="modalCancel">Bekor qilish</button>
+            <button class="btn-save" id="modalSave" data-text="Saqlash">Saqlash</button>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h3 class="modal-title">Taskni o'chirish</h3>
+            <button class="modal-close" id="deleteClose">✕</button>
+        </div>
+        <div class="modal-body">
+            <p style="color: var(--muted)">Bu taskni o'chirishni tasdiqlaysizmi? Bu amalni qaytarib bo'lmaydi.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" id="deleteCancel">Bekor qilish</button>
+            <button class="btn-danger" id="deleteConfirm">O'chirish</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

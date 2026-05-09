@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Trello — Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-left">
+        <div class="nav-logo">📋 Mini Trello</div>
+        <span class="admin-badge">ADMIN</span>
+    </div>
+    <div class="nav-right">
+        <a href="dashboard.html" class="btn-goto-dashboard">Dashboard →</a>
+        <div class="nav-user">
+            <div class="user-avatar" id="userAvatar">A</div>
+            <span class="user-name" id="userName">Yuklanmoqda...</span>
+        </div>
+        <button class="btn-logout" id="logoutBtn">Chiqish</button>
+    </div>
+</nav>
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <nav class="sidebar-nav">
+            <button class="sidebar-btn active" data-tab="stats">
+                📊 Statistika
+            </button>
+            <button class="sidebar-btn" data-tab="users">
+                👥 Foydalanuvchilar
+            </button>
+            <button class="sidebar-btn" data-tab="tasks">
+                📋 Barcha Tasklar
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Content -->
+    <main class="admin-main">
+
+        <!-- ── STATS TAB ── -->
+        <div class="tab-panel active" id="tab-stats">
+            <div class="panel-header">
+                <h2 class="panel-title">Statistika</h2>
+                <button class="btn-refresh" id="refreshStats">🔄 Yangilash</button>
+            </div>
+
+            <!-- Stat cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalUsers">—</div>
+                        <div class="stat-label">Jami foydalanuvchilar</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛡️</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalAdmins">—</div>
+                        <div class="stat-label">Adminlar</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalTasks">—</div>
+                        <div class="stat-label">Jami tasklar</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="doneTasks">—</div>
+                        <div class="stat-label">Bajarilgan tasklar</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task by status -->
+            <div class="section-title">Tasklar holati</div>
+            <div class="status-bars" id="statusBars">
+                <div class="skeleton" style="height:120px"></div>
+            </div>
+        </div>
+
+        <!-- ── USERS TAB ── -->
+        <div class="tab-panel" id="tab-users">
+            <div class="panel-header">
+                <h2 class="panel-title">Foydalanuvchilar</h2>
+                <button class="btn-refresh" id="refreshUsers">🔄 Yangilash</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>To'liq ism</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Amallar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersBody">
+                        <tr><td colspan="6" class="table-loading">Yuklanmoqda...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── TASKS TAB ── -->
+        <div class="tab-panel" id="tab-tasks">
+            <div class="panel-header">
+                <h2 class="panel-title">Barcha Tasklar</h2>
+                <button class="btn-refresh" id="refreshTasks">🔄 Yangilash</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table" id="tasksTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Sarlavha</th>
+                            <th>Status</th>
+                            <th>Muhimlik</th>
+                            <th>Biriktirilgan</th>
+                            <th>Amallar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasksBody">
+                        <tr><td colspan="6" class="table-loading">Yuklanmoqda...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Assign Task Modal -->
+<div class="modal-overlay" id="assignModal">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h3 class="modal-title">Taskni biriktirish</h3>
+            <button class="modal-close" id="assignClose">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Foydalanuvchi tanlang</label>
+                <select id="assignUserId"></select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" id="assignCancel">Bekor qilish</button>
+            <button class="btn-save" id="assignConfirm" data-text="Biriktirish">Biriktirish</button>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h3 class="modal-title" id="deleteTitle">O'chirish</h3>
+            <button class="modal-close" id="deleteClose">✕</button>
+        </div>
+        <div class="modal-body">
+            <p style="color:var(--muted)" id="deleteText">O'chirishni tasdiqlaysizmi?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" id="deleteCancel">Bekor qilish</button>
+            <button class="btn-danger" id="deleteConfirm">O'chirish</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
